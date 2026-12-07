@@ -6,7 +6,7 @@
 		id="page"
 		headerPinnable="false"
 		toggleHeaderOnTitleClick="false"
-		showFooter="true">
+		showFooter="{worklistView>/selected}">
 
 		<semantic:titleHeading>
 			<Title text="{i18n>worklistTitle}" />
@@ -53,6 +53,7 @@
 						updateFinished=".onUpdateFinished"
 						width="auto"
 						mode="MultiSelect"
+						selectionChange=".onSelectionChange"
 						items="{
 							path: '/Products',
 							sorter: {

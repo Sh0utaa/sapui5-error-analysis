@@ -42,7 +42,8 @@ sap.ui.define([
 					inStock: 0,
 					shortage: 0,
 					outOfStock: 0,
-					countAll: 0
+					countAll: 0,
+					selected: false
 				});
 				this.setModel(oViewModel, "worklistView");
 
@@ -68,6 +69,12 @@ sap.ui.define([
 			/* =========================================================== */
 			/* event handlers                                              */
 			/* =========================================================== */
+
+			onSelectionChange() {
+				const bSelected = this.byId("table").getSelectedItems().length > 0;
+				
+				this.getModel("worklistView").setProperty("/selected", bSelected);
+			},
 
 			/**
 			 * Triggered by the table's 'updateFinished' event: after new table
