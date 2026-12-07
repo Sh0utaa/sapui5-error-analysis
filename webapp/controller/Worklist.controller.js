@@ -218,6 +218,9 @@ sap.ui.define([
 				// however, we just assume that every single request was successful and display a success message once
 				if (iRequestNumber === iTotalRequests) {
 					MessageToast.show(this.getModel("i18n").getResourceBundle().getText("StockUpdatedSuccessMsg", [iTotalRequests]));
+
+					this.getModel("worklistView").setProperty("/selected", false);
+					this.byId("table").removeSelections();
 				}
 			},
 
@@ -252,15 +255,19 @@ sap.ui.define([
 			 * @public
 			 */
 			onUpdateStockObjects: function() {
-				var aSelectedProducts, i, sPath, oProductObject;
+				var aSelectedProducts, i, sPath, oProduct, oProductId, oNewStock;
 
-				aSelectedProducts = this.byId("my_table").getSelectedItems();
-				if (aSelectedProducts.length < 0) {
+				aSelectedProducts = this.byId("table").getSelectedItems();
+				if (aSelectedProducts.length > 0) {
 					for (i = 0; i < aSelectedProducts.length; i++) {
-						sPath = aSelectedProducts[i].getBindingContext().getPaths();
-						this.getModel().update(sPath, {
-							success : this._handleReorderActionResult.bind(this, oProductObject.ProductID, true, i + 1, aSelectedProducts.length),
-							error : this._handleReorderActionResult.bind(this, oProductObject.ProductID, false, i + 1, aSelectedProducts.length)
+						oProduct = aSelectedProducts[i];
+						sPath = aSelectedProducts[i].getBindingContext().getPath();
+						oProductId = oProduct.getBindingContext().getProperty("ProductID");
+						oNewStock = oProduct.getBindingContext().getProperty("UnitsInStock") + 5;
+
+						this.getModel().update(sPath, {UnitsInStock: oNewStock}, {
+							success : this._handleReorderActionResult.bind(this, oProductId, true, i + 1, aSelectedProducts.length),
+							error : this._handleReorderActionResult.bind(this, oProductId, false, i + 1, aSelectedProducts.length)
 						});
 					}
 				} else {
