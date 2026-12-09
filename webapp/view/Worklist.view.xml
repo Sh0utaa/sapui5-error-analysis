@@ -6,7 +6,7 @@
 		id="page"
 		headerPinnable="false"
 		toggleHeaderOnTitleClick="false"
-		showFooter="true">
+		showFooter="{worklistView>/selected}">
 
 		<semantic:titleHeading>
 			<Title text="{i18n>worklistTitle}" />
@@ -28,7 +28,7 @@
 						key="inStock"
 						icon="sap-icon://message-success"
 						iconColor="Positive"
-						count="{worklistView>/inStocks}"
+						count="{worklistView>/inStock}"
 						text="{i18n>WorklistFilterInStock}"/>
 					<IconTabFilter
 						key="shortage"
@@ -40,7 +40,7 @@
 						key="outOfStock"
 						icon="sap-icon://message-error"
 						iconColor="Negative"
-						count="{worklistView>/outOfStocks}"
+						count="{worklistView>/outOfStock}"
 						text="{i18n>WorklistFilterOutOfStock}"/>
 				</items>
 				<content>
@@ -53,6 +53,7 @@
 						updateFinished=".onUpdateFinished"
 						width="auto"
 						mode="MultiSelect"
+						selectionChange=".onSelectionChange"
 						items="{
 							path: '/Products',
 							sorter: {
